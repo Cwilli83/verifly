@@ -1,0 +1,12 @@
+# Copy to srx-lab.yml and replace the example target with an approved device.
+name: srx-lab
+platform: junos
+role: srx
+target: 192.0.2.10
+checks:
+  reachability: true
+management:
+  expected_services:
+    22: open
+    830: open
+    443: open

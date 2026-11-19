@@ -1,0 +1,14 @@
+# Example Linux controller expected-state profile.
+# Replace the interface, address, and gateway with your approved baseline.
+name: controller01
+platform: linux
+role: controller
+checks:
+  interface: true
+  ipv4: true
+  gateway: true
+  reachability: false
+management:
+  interface: eth0
+  ipv4: 192.0.2.50/24
+  gateway: 192.0.2.1
