@@ -1,0 +1,2 @@
+# Development dependencies. Tests use the standard library unittest runner.
+-r python/requirements.txt

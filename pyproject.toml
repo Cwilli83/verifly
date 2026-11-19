@@ -1,0 +1,18 @@
+[project]
+name = "texalidate"
+version = "0.1.0"
+description = "Read-only network discovery and validation (Discover, Identify, Validate, Report)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Cody Williams" }]
+keywords = ["network", "validation", "reachability", "junos", "neteng"]
+dependencies = [
+    "rich>=13,<15",
+    "PyYAML>=6,<7",
+]
+
+# TeXaliDate is run from the python/ directory today
+# (`python controller.py ...` / `python -m unittest discover -s tests -v`).
+# This file records project metadata and runtime dependencies; it is not
+# yet an installable package, and import paths are left unchanged.
