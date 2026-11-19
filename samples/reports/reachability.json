@@ -1,0 +1,36 @@
+{
+  "check_type": "management_reachability",
+  "generated_at": "2026-11-19T15:02:45.802594+00:00",
+  "ports": [
+    18080
+  ],
+  "schema_version": "1.0",
+  "summary": {
+    "failed": 0,
+    "passed": 1,
+    "total": 1
+  },
+  "targets": [
+    {
+      "icmp": {
+        "detail": "ICMP check disabled by operator",
+        "status": "skipped"
+      },
+      "reachable": true,
+      "resolution_error": null,
+      "resolved_addresses": [
+        "127.0.0.1"
+      ],
+      "status": "pass",
+      "target": "127.0.0.1",
+      "tcp": [
+        {
+          "detail": "TCP connection established",
+          "port": 18080,
+          "service": "unknown",
+          "status": "open"
+        }
+      ]
+    }
+  ]
+}

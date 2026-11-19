@@ -1,0 +1,19 @@
+# SAMPLE INPUT ONLY — for an upcoming read-only Junos interface-health parser.
+# This file is not consumed by TeXaliDate today. controller.py has no Junos
+# terse parser and no report_summary helper yet. Do not treat these results
+# as output from the current code.
+#
+# The intended future comparison, using Admin/Link state only:
+#   ge-0/0/0   up/up    PASS
+#   ge-0/0/1   up/down  FAIL
+#   st0.1      up/up    PASS
+#
+# Addresses below are RFC 5737 documentation prefixes, not a real device.
+
+Interface               Admin Link Proto    Local                 Remote
+ge-0/0/0                up    up
+ge-0/0/0.0              up    up   inet     192.0.2.1/24
+ge-0/0/1                up    down
+ge-0/0/1.0              up    down
+st0                     up    up
+st0.1                   up    up   inet     192.0.2.5/30

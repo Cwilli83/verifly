@@ -1,0 +1,75 @@
+{
+  "check_type": "expected_state_validation",
+  "checks": [
+    {
+      "actual": "reachable",
+      "expected": "reachable",
+      "name": "host_reachability",
+      "status": "pass"
+    },
+    {
+      "actual": "open",
+      "expected": "open",
+      "name": "tcp/18080",
+      "status": "pass"
+    }
+  ],
+  "device": "loopback-demo",
+  "generated_at": "2026-11-19T15:02:45.803762+00:00",
+  "observed_device": {
+    "addresses": [
+      "127.0.0.1"
+    ],
+    "device_id": "127.0.0.1",
+    "icmp": {
+      "detail": "ICMP check disabled by operator",
+      "status": "skipped"
+    },
+    "identity": {
+      "platform": "linux",
+      "role": "lab-target",
+      "source": "expected_state_profile"
+    },
+    "management_services": [
+      {
+        "detail": "TCP connection established",
+        "port": 18080,
+        "service": "unknown",
+        "status": "open",
+        "transport": "tcp"
+      }
+    ],
+    "reachable": true,
+    "resolution_error": null
+  },
+  "observed_reachability": {
+    "icmp": {
+      "detail": "ICMP check disabled by operator",
+      "status": "skipped"
+    },
+    "reachable": true,
+    "resolution_error": null,
+    "resolved_addresses": [
+      "127.0.0.1"
+    ],
+    "status": "pass",
+    "target": "127.0.0.1",
+    "tcp": [
+      {
+        "detail": "TCP connection established",
+        "port": 18080,
+        "service": "unknown",
+        "status": "open"
+      }
+    ]
+  },
+  "platform": "linux",
+  "role": "lab-target",
+  "schema_version": "1.0",
+  "summary": {
+    "failed": 0,
+    "passed": 2,
+    "total": 2
+  },
+  "target": "127.0.0.1"
+}

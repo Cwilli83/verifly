@@ -1,0 +1,41 @@
+{
+  "check_type": "explicit_target_discovery",
+  "devices": [
+    {
+      "addresses": [
+        "127.0.0.1"
+      ],
+      "device_id": "127.0.0.1",
+      "icmp": {
+        "detail": "ICMP check disabled by operator",
+        "status": "skipped"
+      },
+      "identity": {
+        "platform": null,
+        "role": null,
+        "source": "unidentified"
+      },
+      "management_services": [
+        {
+          "detail": "TCP connection established",
+          "port": 18080,
+          "service": "unknown",
+          "status": "open",
+          "transport": "tcp"
+        }
+      ],
+      "reachable": true,
+      "resolution_error": null
+    }
+  ],
+  "generated_at": "2026-11-19T15:02:45.802626+00:00",
+  "ports": [
+    18080
+  ],
+  "schema_version": "1.0",
+  "summary": {
+    "failed": 0,
+    "passed": 1,
+    "total": 1
+  }
+}

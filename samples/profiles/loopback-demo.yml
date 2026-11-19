@@ -1,0 +1,29 @@
+# Demo expected-state profile that targets only 127.0.0.1.
+#
+# It checks that a local TCP listener on port 18080 is reachable. It does
+# not log in, send application data, or change any configuration.
+#
+# ICMP is optional. Use --skip-icmp in CI or anywhere ICMP echo is blocked.
+#
+# Start a listener in another terminal, then validate:
+#
+#   python -c "import socket, signal; s=socket.socket(); s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); s.bind(('127.0.0.1', 18080)); s.listen(1); signal.pause()"
+#
+#   cd python
+#   python controller.py validate loopback-demo \
+#     --skip-icmp --timeout 1 \
+#     --profile-dir ../samples/profiles \
+#     --json ../samples/reports/validation.json
+#
+name: loopback-demo
+platform: linux
+role: lab-target
+target: 127.0.0.1
+checks:
+  reachability: true
+  interface: false
+  ipv4: false
+  gateway: false
+management:
+  expected_services:
+    18080: open
