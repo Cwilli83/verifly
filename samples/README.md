@@ -1,6 +1,6 @@
 # Sample data
 
-These files let you run TeXaliDate without a lab device. Nothing in this
+These files let you run Verifly without a lab device. Nothing in this
 folder talks to a target other than `127.0.0.1`.
 
 ## Loopback demo profile

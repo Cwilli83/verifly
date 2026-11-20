@@ -1,5 +1,5 @@
 [project]
-name = "texalidate"
+name = "verifly"
 version = "0.1.0"
 description = "Read-only network discovery and validation (Discover, Identify, Validate, Report)."
 readme = "README.md"
@@ -12,7 +12,7 @@ dependencies = [
     "PyYAML>=6,<7",
 ]
 
-# TeXaliDate is run from the python/ directory today
+# Verifly is run from the python/ directory today
 # (`python controller.py ...` / `python -m unittest discover -s tests -v`).
 # This file records project metadata and runtime dependencies; it is not
 # yet an installable package, and import paths are left unchanged.

@@ -1,14 +1,12 @@
-# TeXaliDate
+# Verifly
 
-[![Tests](https://github.com/OWNER/REPO/actions/workflows/tests.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/tests.yml)
+[![Tests](https://github.com/Cwilli83/verifly/actions/workflows/tests.yml/badge.svg)](https://github.com/Cwilli83/verifly/actions/workflows/tests.yml)
 
-TeXaliDate is a read-only network discovery and validation tool. Its workflow is **Discover → Identify → Validate → Report**.
+Verifly is a read-only network discovery and validation tool. Its workflow is **Discover → Identify → Validate → Report**.
 
 You point it at management targets you are authorized to test, or at a named expected-state profile. It checks ICMP (optional) and TCP management ports, compares what it saw to the profile, and prints a table plus an optional JSON report. It does not log in, send application data, or change device configuration.
 
-The CLI binary and table titles use the spelling `Texalidate`.
-
-![TeXaliDate reachability and validation demo against 127.0.0.1](docs/demo.png)
+![Verifly reachability and validation demo against 127.0.0.1](docs/demo.png)
 
 ## Safety
 
@@ -25,7 +23,7 @@ Two standalone scripts live under `python/modules/` and are **not** wired into `
 
 ## Install
 
-TeXaliDate requires Python 3.10 or newer. Runtime dependencies are [rich](https://github.com/Textualize/rich) and [PyYAML](https://pyyaml.org/).
+Verifly requires Python 3.10 or newer. Runtime dependencies are [rich](https://github.com/Textualize/rich) and [PyYAML](https://pyyaml.org/).
 
 ```bash
 python3 -m venv .venv
@@ -33,7 +31,7 @@ source .venv/bin/activate
 python -m pip install -r python/requirements.txt
 ```
 
-`requirements-dev.txt` currently pulls in the same runtime dependencies; tests use the standard library `unittest` runner. `pyproject.toml` records the project name (`texalidate`), version `0.1.0`, and those dependencies. The CLI is not installed as a package yet — run it from the `python/` directory so `import modules...` keeps working.
+`requirements-dev.txt` currently pulls in the same runtime dependencies; tests use the standard library `unittest` runner. `pyproject.toml` records the project name (`verifly`), version `0.1.0`, and those dependencies. The CLI is not installed as a package yet — run it from the `python/` directory so `import modules...` keeps working.
 
 ## Quickstart (no lab device)
 
@@ -132,7 +130,7 @@ JSON output distinguishes host reachability from each management-service result.
 | `validate` | Every enabled check passed | Any check failed or returned an error |
 | `status`, `interfaces`, `routes`, `neighbors` | Always | — |
 
-This is what makes TeXaliDate scriptable in CI or a lab workflow.
+This is what makes Verifly scriptable in CI or a lab workflow.
 
 ## Architecture
 
@@ -173,7 +171,7 @@ python -m unittest discover -s tests -v
 
 The suite has 12 unit tests. The only live network check is a TCP connect to `127.0.0.1` on an ephemeral port the test binds itself. ICMP is mocked; the tests do not ping the network.
 
-GitHub Actions (`.github/workflows/tests.yml`) runs that same suite on `ubuntu-latest` for Python 3.10, 3.11, 3.12, and 3.13. After the repository is published, replace `OWNER/REPO` in the badge at the top of this README with the real GitHub path.
+GitHub Actions (`.github/workflows/tests.yml`) runs that same suite on `ubuntu-latest` for Python 3.10, 3.11, 3.12, and 3.13.
 
 ## Roadmap
 

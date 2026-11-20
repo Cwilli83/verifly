@@ -1,5 +1,5 @@
 # SAMPLE INPUT ONLY — for an upcoming read-only Junos interface-health parser.
-# This file is not consumed by TeXaliDate today. controller.py has no Junos
+# This file is not consumed by Verifly today. controller.py has no Junos
 # terse parser and no report_summary helper yet. Do not treat these results
 # as output from the current code.
 #

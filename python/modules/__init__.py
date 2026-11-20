@@ -1,1 +1,1 @@
-"""Texalidate validation and discovery modules."""
+"""Verifly validation and discovery modules."""

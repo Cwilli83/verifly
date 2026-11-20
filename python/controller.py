@@ -85,7 +85,7 @@ def _styled_status(value):
 
 
 def show_reachability(report, ports):
-    table = Table(title="Texalidate Management Reachability")
+    table = Table(title="Verifly Management Reachability")
     table.add_column("Target")
     table.add_column("Resolved Address")
     table.add_column("ICMP")
@@ -121,7 +121,7 @@ def show_reachability(report, ports):
 
 
 def show_validation(report):
-    table = Table(title=f"Texalidate Validation: {report['device']} ({report['role']})")
+    table = Table(title=f"Verifly Validation: {report['device']} ({report['role']})")
     table.add_column("Check")
     table.add_column("Expected")
     table.add_column("Actual")
@@ -139,7 +139,7 @@ def show_validation(report):
 
 
 def show_discovery(report):
-    table = Table(title="Texalidate Device Discovery")
+    table = Table(title="Verifly Device Discovery")
     table.add_column("Target")
     table.add_column("Resolved Addresses")
     table.add_column("ICMP")
@@ -164,7 +164,8 @@ def show_discovery(report):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Texalidate network discovery and validation controller"
+        prog="verifly",
+        description="Verifly network discovery and validation controller"
     )
 
     parser.add_argument(

@@ -1,4 +1,4 @@
-"""Load and validate explicit Texalidate expected-state profiles."""
+"""Load and validate explicit Verifly expected-state profiles."""
 
 from __future__ import annotations
 
