@@ -1,10 +1,39 @@
 # Verifly
 
 [![Tests](https://github.com/Cwilli83/verifly/actions/workflows/tests.yml/badge.svg)](https://github.com/Cwilli83/verifly/actions/workflows/tests.yml)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/downloads/)
+[![MIT License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![GitHub Release](https://img.shields.io/github/v/release/Cwilli83/verifly)](https://github.com/Cwilli83/verifly/releases/tag/v0.1.0)
 
-Verifly is a read-only network discovery and validation tool. Its workflow is **Discover → Identify → Validate → Report**.
+## What is Verifly?
+
+Verifly is a read-only Python CLI for network discovery and expected-state validation. Its workflow is **Discover → Identify → Validate → Report**.
 
 You point it at management targets you are authorized to test, or at a named expected-state profile. It checks ICMP (optional) and TCP management ports, compares what it saw to the profile, and prints a table plus an optional JSON report. It does not log in, send application data, or change device configuration.
+
+| Stage | What the CLI does today |
+| --- | --- |
+| **Discover** | `reachability` and `discover` resolve each target you name, send one optional ICMP echo, and open a TCP connection on each selected port. |
+| **Identify** | A device record leaves platform and role empty. A trusted profile is what fills them in (`platform: linux` or `platform: junos`, plus a role). |
+| **Validate** | `validate` loads one YAML or JSON baseline and compares observations to it: host reachability, each expected TCP service, and, on the Linux machine running the command, interface, IPv4, and gateway. |
+| **Report** | The command prints a table. `--json` writes a versioned report (`schema_version` 1.0). `reachability`, `discover`, and `validate` exit `0` on pass and `1` on fail. |
+
+## Why Verifly? (Purpose)
+
+Verifly replaces ad-hoc manual pings, port checks, and eyeball verification during a maintenance window with three things you can keep and re-run:
+
+- a YAML or JSON baseline in version control
+- a structured JSON report of what was observed
+- a deterministic exit code (`0` pass / `1` fail)
+
+The baseline is the approved state. The report is the evidence. The exit code is the gate a person or a pipeline can trust.
+
+## Use Cases
+
+1. **Pre- and post-change verification.** Run `validate` against the same approved profile before a maintenance window and again after it. The profile can require host reachability, TCP management services that should be open or closed, and, when `platform` is `linux`, the local interface, IPv4 address, and default gateway on the machine where you run the command.
+2. **Read-only reachability and management-plane audits.** `reachability` checks ICMP and opens a TCP connection to each target you list. Default ports are SSH (22), NETCONF-over-SSH (830), and HTTPS (443). `--ports` selects others. The check uses zero credentials and makes zero configuration changes.
+3. **Pass/fail gates in a lab workflow or CI pipeline.** `--json` writes a structured report. `reachability`, `discover`, and `validate` exit `0` when every check passes and `1` when any target is unreachable or any validation check fails or returns an error. A script can fail the job on exit code `1`.
+4. **Reusable device inventory records.** `discover` runs the same checks as `reachability` and writes a record a later validation profile can use: the requested target, resolved addresses, the ICMP result, and the observed TCP services. Platform and role stay unidentified until that profile supplies them.
 
 ![Verifly reachability and validation demo against 127.0.0.1](docs/demo.png)
 
@@ -182,3 +211,5 @@ GitHub Actions (`.github/workflows/tests.yml`) runs that same suite on `ubuntu-l
 ## License
 
 MIT. See [LICENSE](LICENSE). Copyright (c) 2026 Cody Williams.
+
+Release history is in [CHANGELOG.md](CHANGELOG.md). Local setup, the test command, and pull-request expectations are in [CONTRIBUTING.md](CONTRIBUTING.md).
